@@ -1,0 +1,21 @@
+USING NATURAL RESOURCES — CAP NHAT 13-12-2026
+
+1. Let's Talk: remove Optional speaking support, add step 6 and two comment checkboxes.
+2. Vocabulary matching: feedback colors remain beside connections; answer explanations are moved below the entire matching exercise.
+3. True / False: show the provided evidence for all five items after Check Answers.
+4. Quick Quiz: placed after Durable / Consumable; now two multiple-select questions, with limits 2/3 selections, checking against Wood+Water and Water+Soil+Sunlight.
+5. Speaking Drill: use the newly supplied four-step diagram.
+6. Language Focus Task 1: after Check Answers, display correctly found phrases and all remaining correct phrases.
+7. Teacher Dashboard: class summary, latest submission per student, counts, attempts, timestamps, number of submissions, Grade / Inspect, and answer filters.
+
+DEPLOY ON EXISTING GITHUB SITE
+- Replace app.js, style.css, teacher.js and teacher.css in the repository root.
+- Upload assets/images/water-process-new.webp to the assets/images folder, preserving the path.
+- Do ONE commit after all five files have been uploaded.
+- No need to change Netlify Forms, environment variables, passwords or access tokens.
+
+IMPORTANT
+- New Quiz question 2 uses Water + Soil + Sunlight (the user message said "oil" in the key but listed "Soil" in options and asked what plants need to grow).
+- Existing verified submissions keep the question format from when they were sent; the new question format appears in NEW submissions only.
+- Counting distinct verified students and submit counts depends on the Netlify API response. Spam submissions are not counted until verified.
+- Syntax and archive checks were completed. This does not guarantee a live Netlify end-to-end test.
