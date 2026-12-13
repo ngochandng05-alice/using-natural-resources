@@ -1,0 +1,20 @@
+USING NATURAL RESOURCES - WELCOME / RETRY / SPEAKING / MATCHING UPDATE
+
+Updated files only:
+- app.js
+- style.css
+
+Changes:
+1. Welcome screen: theme-styled form, mandatory full name and class (23SPA01 or 23SPA02), concise one-device / submit reminder. Navigation hidden until the form is completed.
+2. Separate 'In this unit you will learn...' overview immediately after Welcome, before Warm-up.
+3. Matching: green/red pair grading remains after Check Answers; wrong answers appear as individual feedback rows below the matching lines.
+4. Speaking Drill: two checkboxes for comments on classmates' Padlet posts, saved in browser and included in newly submitted detail records.
+5. Retry beside Check Answers (and open-response suggested-answer submissions): clears the current activity's answers and feedback without deleting past attempt counts. The grading state resets for that activity only.
+
+DEPLOY:
+For an existing Netlify site linked to GitHub: upload ONLY app.js and style.css to the ROOT of the using-natural-resources GitHub repository, then commit once. No need to upload videos, audio or images again.
+
+Safety:
+- Existing browser progress remains under the same localStorage key.
+- Previously submitted responses on Netlify are not deleted by these updates.
+- Confirm the updated browser build after Netlify shows Published.

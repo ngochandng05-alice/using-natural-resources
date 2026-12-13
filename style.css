@@ -44,3 +44,32 @@ input[data-answer].checked-wrong,textarea[data-answer].checked-wrong,select[data
  .quiz-chip.checked-wrong{border-color:#d65149!important;background:#fff0ee!important}
 .process-img{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:600px){.quiz-options{grid-template-columns:1fr}.match-feedback-row{display:block}}
+
+/* Unit entry: no lesson navigation until student identity is provided. */
+body.on-welcome .sidebar,body.on-welcome .hero,body.on-welcome .pager,body.on-welcome footer{display:none!important}
+body.on-welcome .app-shell{display:block;max-width:850px;margin:38px auto 0;padding:18px}
+body.on-welcome .main{width:100%;max-width:none}
+body.on-welcome .topbar{background:#fffdf6}
+.welcome-panel{border-radius:25px;border:2px solid #e6cce1;background:linear-gradient(135deg,#fff9ed 0%,#f2f9ec 45%,#fdebf6 100%);padding:clamp(26px,5vw,56px);text-align:center;box-shadow:0 12px 30px #45634b14}
+.welcome-panel h2{color:#226047;font-size:clamp(27px,4vw,43px);line-height:1.22;margin:10px 0 26px;letter-spacing:-.5px}
+.welcome-leaf{font-size:46px}
+.welcome-form{max-width:570px;margin:auto;text-align:left}
+.welcome-form .field{margin-bottom:17px}
+.welcome-form .field label{font-size:16px;font-weight:800;color:#255e46;display:block;margin-bottom:7px}
+.welcome-form input,.welcome-form select{width:100%;min-height:52px;font-size:17px;border:2px solid #b7d7bd;background:#fff;border-radius:13px;padding:12px 14px}
+.welcome-form input:focus,.welcome-form select:focus{border-color:#bf2b83;outline:3px solid #f9dced}
+.welcome-guidance{background:#fff4d7;color:#52613f;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.7;margin:22px 0 17px}
+.welcome-error{color:#a32834;background:#fff0ec;border-radius:8px;padding:10px 14px;font-weight:700}
+.welcome-error[hidden]{display:none}
+.welcome-start{display:block;width:100%;padding:15px;font-size:17px}
+.unit-objectives{display:grid;gap:14px;margin:16px 0 20px}
+.objective{display:flex;align-items:center;gap:16px;background:#eaf5ec;border-left:5px solid #25a26c;padding:16px 20px;border-radius:12px;font-size:19px;font-weight:650}
+.objective:nth-child(2n){background:#fbeaf4;border-left-color:#be3989}
+/* Match results are isolated below all connecting lines and use a clean row per wrong pair. */
+.match-results{clear:both;margin-top:22px;padding:16px 0 0;border-top:2px solid #d5e5d8}
+.match-feedback-row{display:block!important;margin:8px 0!important;padding:14px 18px!important;border:0!important;border-left:5px solid #d34b43!important;border-radius:12px;background:#fff0eb;color:#25493b;font-size:16px;line-height:1.5}
+.match-feedback-row strong{font-weight:800}
+.match-feedback-row span{display:inline!important;margin-left:5px;min-width:0!important}
+.retry-btn{background:#f9edf4;border:1px solid #e3c0d8;color:#993677}
+.retry-btn:hover{background:#f7dce9}
+@media(max-width:750px){body.on-welcome .app-shell{margin:12px auto}.welcome-panel{padding:22px}.objective{font-size:16px}}
