@@ -1,0 +1,71 @@
+USING NATURAL RESOURCES — WEBSITE TU HOC + TEACHER DASHBOARD
+================================================================
+
+1. WEBSITE CO NHUNG GI?
+- Trang Welcome: nhap ho ten; chon 23SPA01 hoac 23SPA02.
+- Warm-up Project 7: video tich hop, 3 cau hoi mo va suggested answers.
+- Let's Talk: mo Padlet va ghi am truc tiep tren Padlet.
+- Pre-teach Vocabulary: 10 slide theo PowerPoint da gui, va 18 audio MP3 goc.
+- Vocab Practice: matching hai cot, xao tron dinh nghia, check dap an.
+- Reading: bai doc A/B ben trai, 5 bai tap ben phai, cuon doc lap va keo thay doi do rong.
+- Quick Quiz va Think Beyond the Bin: suggested answers, khong cham dung/sai.
+- Durable/Consumable, Summary, True/False: check dap an.
+- Language Focus: video Project 8; Task 1 cham tung cum dong tu; Task 2 chap nhan (by...) tuy chon.
+- Practice: 9 cau gap-fill co check; Speaking Drill ghi am tren Padlet, khong dan link vao web.
+- Glossary dang flashcards lat mat, Learning Progress. (Da bo Project.)
+- Progress luu bang localStorage tren cung thiet bi va trinh duyet.
+- Teacher Dashboard: danh sach hoc sinh, dap an chi tiet THEO THU TU BAI,
+  diem, tien do, Attempts, loc lop, xuat CSV.
+
+2. TRIỂN KHAI GITHUB + NETLIFY (KHUYEN DUNG NEW REPO / NEW SITE)
+Quan trong: Khong upload vao repo Farming cu neu muon giu website cu!
+A. Tao GitHub repository moi, vi du: using-natural-resources.
+B. Giai nen ZIP nay. Upload NOI DUNG ben trong ZIP (khong phai nguyen ZIP)
+   len root repo (index.html, app.js, teacher.html, netlify.toml, assets/...,
+   netlify/functions/teacher-results.js ...). Commit MOT LAN.
+C. Netlify -> Add new project -> Import existing project -> chon repo GitHub moi.
+   Build command: de trong. Publish directory: . (dau cham).
+   Functions directory: netlify/functions (duoc khai bao trong netlify.toml).
+D. Kiem tra Netlify -> Forms -> bat Form detection neu can, roi deploy.
+   Ten form: natural-resources-v1. Form nam an trong index.html.
+
+3. CAU HINH TEACHER DASHBOARD (BAT BUOC DE XEM DU LIEU HOC SINH)
+Trong Netlify -> Project configuration -> Environment variables, them:
+  TEACHER_USER          tai khoan giao vien ban tu dat
+  TEACHER_PASSWORD      mat khau giao vien manh ban tu dat
+  NETLIFY_ACCESS_TOKEN  personal access token duoc tao trong Netlify
+  NETLIFY_SITE_ID       Project ID / Site ID cua WEBSITE MOI
+
+SAU KHI THEM BIEN: Deploy lai mot lan de Netlify Function nhan gia tri moi.
+Khong viet token, mat khau, site id vao app.js, GitHub hoac gui cho nguoi khac.
+Dat thoi han token du dai va thay truoc luc het han.
+
+4. THU NGHIEM TRUOC KHI CHO LOP HOC
+- Mo https://<your-site>.netlify.app/ , vao Welcome, nhap ten thu.
+- Lam vai bai, nhan Check Answers / Submit suggested answers.
+- Vao Learning Progress, bam Submit results to teacher.
+- Netlify -> Forms -> natural-resources-v1: kiem tra co submission.
+- Mo https://<your-site>.netlify.app/teacher.html
+- Dang nhap bang TEACHER_USER / TEACHER_PASSWORD, bam Connect & Refresh.
+- Mo bai hoc sinh, kiem tra details duoc xep thu tu.
+- Bam Download backup JSON neu ket noi Netlify that bai.
+
+5. LUU Y
+- Trang web chua duoc trien khai thay ban; khong co du lieu hoc sinh that
+  de xac nhan luong Netlify Forms ngay trong goi ZIP.
+- Khi hoc sinh doi may/trinh duyet, localStorage KHONG tu dong dong bo.
+- Khi hoc sinh bam Submit, website gui ket qua sang Netlify Forms.
+- Padlet luu ghi am. Teacher Dashboard chi ghi nhan trang thai da hoan thanh cua Speaking Drill,
+  khong tu dong lay audio/link Padlet ve luu trong Netlify. Giao vien mo Padlet de nghe bai.
+- MP4 Project 7/8 da duoc nen de giam chi phi bandwidth. Khi ca lop xem
+  video nhieu lan, Netlify van tinh luu luong theo chinh sach goi dich vu.
+- File ZIP co du cac file website; khong can cai npm / Node.js de deploy.
+
+6. CAP NHAT TU PHIEN BAN WEBSITE TRUOC (DE TIET KIEM NETLIFY CREDITS)
+- Neu da deploy dung phien ban Using Natural Resources truoc day, chi thay 3 file:
+  app.js, style.css, teacher.js (co trong ZIP patch-only).
+- Commit mot lan duy nhat. Media (MP4, slide, MP3, anh) duoc giu nguyen.
+- Su dung full ZIP neu day la lan cai moi hoac repo chua du bo file.
+- Hay tai lai trang bang Ctrl+Shift+R (hoac Cmd+Shift+R) sau khi Netlify Published.
+- Trang Dashboard chi nhan du lieu moi sau khi hoc sinh bam Submit trong ban web moi.
+- Du lieu submissions cu van o Netlify; giao dien moi khong tu sua du lieu lich su.
