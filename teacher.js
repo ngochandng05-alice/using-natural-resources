@@ -96,19 +96,45 @@ function groupOpenEntries(entries){
  }
  return [...map.values()].sort((a,b)=>PAGE_ORDER.indexOf(a.page)-PAGE_ORDER.indexOf(b.page)||String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
 }
-function openResponseRow({r,group,it},suggested){
+function groupOpenByStudent(entries){
+ const map=new Map();
+ for(const e of entries){
+  const key=studentKey(e.r);
+  if(!map.has(key))map.set(key,{r:e.r,entries:[]});
+  map.get(key).entries.push(e);
+ }
+ return [...map.values()].sort((a,b)=>a.r.className.localeCompare(b.r.className)||a.r.name.localeCompare(b.r.name,'vi'))
+  .map(g=>({...g,entries:g.entries.sort((a,b)=>PAGE_ORDER.indexOf(a.group.page)-PAGE_ORDER.indexOf(b.group.page)||String(a.it.id).localeCompare(String(b.it.id),undefined,{numeric:true}))}));
+}
+function openModel(e){return String(e.it.feedback?.suggested||e.it.expected||'');}
+function openResponseRow({r,group,it},suggested,mode='activity'){
  const answer=String(it.answer??'').trim(),missing=!answer;
  const alternative=String(it.feedback?.suggested||it.expected||'');
- return `<article class="open-response-row ${missing?'open-missing':''}" data-open-class="${esc(r.className)}" data-open-activity="${esc(group.page)}"><div class="open-student"><strong>${esc(r.name)}</strong><span class="small">${esc(r.className)}</span><button type="button" class="open-inspect-link" data-inspect="${esc(studentKey(r))}">Inspect student ↗</button></div><div class="open-student-response"><span class="open-column-label">Student answer</span><div class="open-answer-value">${esc(answer||'Not answered')}</div>${alternative&&alternative!==suggested?`<div class="small">Suggested answer: ${esc(alternative)}</div>`:''}</div>${commentHTML(r,group,it)}</article>`;
+ const first=mode==='student'?`<div class="open-student"><span class="open-column-label">Question</span><span class="small open-activity-name">${esc(group.name)}</span><strong>${esc(it.label)}</strong>${alternative?`<div class="small open-question-model">Suggested answer: ${esc(alternative)}</div>`:''}</div>`:`<div class="open-student"><strong>${esc(r.name)}</strong><span class="small">${esc(r.className)}</span><button type="button" class="open-inspect-link" data-inspect="${esc(studentKey(r))}">Inspect student ↗</button></div>`;
+ return `<article class="open-response-row ${missing?'open-missing':''}" data-open-class="${esc(r.className)}" data-open-activity="${esc(group.page)}">${first}<div class="open-student-response"><span class="open-column-label">Student answer</span><div class="open-answer-value">${esc(answer||'Not answered')}</div>${mode==='activity'&&alternative&&alternative!==suggested?`<div class="small">Suggested answer: ${esc(alternative)}</div>`:''}</div>${commentHTML(r,group,it)}</article>`;
 }
-function openReviewHTML(){
+function openGroupsHTML(entries,mode='activity'){
+ if(mode==='student'){
+  return groupOpenByStudent(entries).map(g=>`<section class="open-question open-student-group"><div class="open-question-header"><div class="open-student-heading"><div><h2>${esc(g.r.name)}</h2><span class="small">${esc(g.r.className)}</span></div><button type="button" class="minor" data-inspect="${esc(studentKey(g.r))}">Grade / Inspect</button></div></div><div class="open-column-head"><span>Activity / Question</span><span>Student answer</span><span>Teacher comment</span></div>${g.entries.map(e=>openResponseRow(e,'','student')).join('')}</section>`).join('');
+ }
+ return groupOpenEntries(entries).map(q=>{
+  const suggested=openModel(q.entries[0]);
+  return `<section class="open-question"><div class="open-question-header"><span class="pill">${esc(q.name)}</span><h2>${esc(q.label)}</h2>${suggested?`<div class="open-model-answer"><strong>Suggested answer:</strong> ${esc(suggested)}</div>`:''}</div><div class="open-column-head"><span>Student</span><span>Student answer</span><span>Teacher comment</span></div>${q.entries.map(e=>openResponseRow(e,suggested)).join('')}</section>`;
+ }).join('');
+}
+function openReviewHTML(mode='activity'){
  const entries=openEntries(),questions=groupOpenEntries(entries);
  const classes=[...new Set(rows.map(r=>r.className).filter(Boolean))].sort();
  const activities=[...new Map(questions.map(q=>[q.page,q.name])).entries()];
- return `<div class="inspect-toolbar"><button type="button" class="minor" data-back-to-list>← Back to student list</button></div><header class="inspect-heading"><h1>All open-ended answers</h1><p>Review students’ written responses and teacher comments by question.</p><p class="small">Latest verified submission per student. Comments are saved in this browser and shared with each student’s Inspect page.</p></header><div class="open-review-controls"><div class="field"><label for="open-class-filter">Class</label><select id="open-class-filter"><option value="all">All classes</option>${classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="field"><label for="open-activity-filter">Activity</label><select id="open-activity-filter"><option value="all">All activities</option>${activities.map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join('')}</select></div><button type="button" class="minor" data-export-open>Export open answers CSV</button></div><p id="open-review-count" class="small" role="status"></p><div class="open-questions">${questions.map(q=>{
- const suggested=String(q.entries[0].it.feedback?.suggested||q.entries[0].it.expected||'');
- return `<section class="open-question"><div class="open-question-header"><span class="pill">${esc(q.name)}</span><h2>${esc(q.label)}</h2>${suggested?`<div class="open-model-answer"><strong>Suggested answer:</strong> ${esc(suggested)}</div>`:''}</div><div class="open-column-head"><span>Student</span><span>Student answer</span><span>Teacher comment</span></div>${q.entries.map(e=>openResponseRow(e,suggested)).join('')}</section>`;
- }).join('')}</div><p class="filter-empty" id="open-review-empty" hidden>No open-ended responses match these filters.</p>`;
+ return `<div class="inspect-toolbar"><button type="button" class="minor" data-back-to-list>← Back to student list</button></div><header class="inspect-heading"><h1>All open-ended answers</h1><p>Review students’ written responses and teacher comments by activity or student.</p><p class="small">Latest verified submission per student. Comments are saved in this browser and shared with each student’s Inspect page.</p></header><div class="open-review-controls"><div class="field"><label for="open-sort">Sort by</label><select id="open-sort"><option value="activity" ${mode==='activity'?'selected':''}>Activity</option><option value="student" ${mode==='student'?'selected':''}>Student</option></select></div><div class="field"><label for="open-class-filter">Class</label><select id="open-class-filter"><option value="all">All classes</option>${classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="field"><label for="open-activity-filter">Activity filter</label><select id="open-activity-filter"><option value="all">All activities</option>${activities.map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join('')}</select></div><button type="button" class="minor" data-export-open>Export open answers CSV</button></div><p id="open-review-count" class="small" role="status"></p><div class="open-questions">${openGroupsHTML(entries,mode)}</div><p class="filter-empty" id="open-review-empty" hidden>No open-ended responses match these filters.</p>`;
+}
+function switchOpenSort(mode){
+ const container=$('student-inspector'),root=container.querySelector('.open-questions');
+ if(!root)return;
+ // Preserve unsaved drafts while rearranging the same responses.
+ const drafts=new Map([...root.querySelectorAll('[data-comment-key]')].filter(t=>t.value!==readComment(t.dataset.commentKey)).map(t=>[t.dataset.commentKey,t.value]));
+ root.innerHTML=openGroupsHTML(openEntries(),mode);
+ root.querySelectorAll('[data-comment-key]').forEach(t=>{if(drafts.has(t.dataset.commentKey)){t.value=drafts.get(t.dataset.commentKey);t.closest('.teacher-comment').querySelector('.comment-status').textContent='Unsaved changes';}});
 }
 function filteredOpenEntries(){
  const c=$('open-class-filter')?.value||'all',a=$('open-activity-filter')?.value||'all';
@@ -129,7 +155,7 @@ function refreshOpenFilters(){
 }
 function openCsvGrid(){
  const entries=filteredOpenEntries();
- return [['Student','Class','Submitted','Activity','Question','Student answer','Suggested answer','Teacher comment'],...groupOpenEntries(entries).flatMap(q=>q.entries.map(({r,group,it})=>[r.name,r.className,r.receivedAt,group.name,it.label,it.answer,it.feedback?.suggested||it.expected||'',readComment(commentKey(r,group,it))]))];
+ return [['Student','Class','Submitted','Activity','Question','Student answer','Suggested answer','Teacher comment'],...($('open-sort')?.value==='student'?groupOpenByStudent(entries):groupOpenEntries(entries)).flatMap(q=>q.entries.map(({r,group,it})=>[r.name,r.className,r.receivedAt,group.name,it.label,it.answer,it.feedback?.suggested||it.expected||'',readComment(commentKey(r,group,it))]))];
 }
 function inspectRoute(){return new URL(window.location.href).searchParams.get('inspect');}
 function openReviewRoute(){return new URL(window.location.href).searchParams.get('review')==='open';}
@@ -146,7 +172,7 @@ function showRoute(){
  }
  list.hidden=true;inspector.hidden=false;
  if(open){
-  inspector.innerHTML=openReviewHTML();
+  inspector.innerHTML=openReviewHTML(history.state?.openSort==='student'?'student':'activity');
   if(history.state?.openClass)$('open-class-filter').value=history.state.openClass;
   if(history.state?.openActivity)$('open-activity-filter').value=history.state.openActivity;
   refreshOpenFilters();document.title='Open-ended answers · Using Natural Resources';
@@ -188,8 +214,9 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-back-to-list]'))returnToList();
 });
 document.addEventListener('change',e=>{
- if(!['open-class-filter','open-activity-filter'].includes(e.target.id))return;
- history.replaceState({...history.state,openClass:$('open-class-filter').value,openActivity:$('open-activity-filter').value},'',window.location.href);
+ if(!['open-class-filter','open-activity-filter','open-sort'].includes(e.target.id))return;
+ history.replaceState({...history.state,openClass:$('open-class-filter').value,openActivity:$('open-activity-filter').value,openSort:$('open-sort').value},'',window.location.href);
+ if(e.target.id==='open-sort')switchOpenSort(e.target.value);
  refreshOpenFilters();
 });
 function viewList(){const select=$('class-filter').value;const filtered=rows.filter(r=>select==='all'||r.className===select);$('statistics').classList.remove('is-hidden');$('students').classList.remove('is-hidden');const totals=filtered.map(studentCounts);const correct=filtered.reduce((a,x)=>a+num(x.payload?.score),0);const possible=filtered.reduce((a,x)=>a+num(x.payload?.total),0);const completed=totals.reduce((a,x)=>a+x.completed,0);const submissions=filtered.reduce((a,x)=>a+(x.submissionCount||1),0);const pct=possible?Math.round(correct/possible*100):0;

@@ -66,3 +66,11 @@ button.inspect-btn:focus-visible{outline:3px solid #91c9a8;outline-offset:3px}
  .open-column-label{display:block}.open-response-row .teacher-comment label{font-size:14px}
  .open-response-row .teacher-comment textarea{margin-top:6px}
 }
+
+/* Student-first view of the same open-ended responses. */
+.open-student-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.open-student-heading h2{font-family:Arial,sans-serif;font-size:21px;margin:0 0 3px}
+.open-student-heading button{font-size:14px;padding:8px 12px}
+.open-student-group .open-activity-name{color:#237451;font-weight:700;margin-bottom:5px}
+.open-student-group .open-question-model{font-size:13px;line-height:1.5;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.open-review-controls .field{flex:1 1 170px}
