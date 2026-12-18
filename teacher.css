@@ -4,3 +4,65 @@
 .student-summary{padding:0;overflow:hidden}.student-summary>summary{padding:20px 22px;justify-content:space-between;display:flex;align-items:center;list-style:none}.student-summary>summary::-webkit-details-marker{display:none}
 .student-summary[open]>summary{background:#f1faf4;border-bottom:1px solid #d9e8dd}.student-summary-main{display:flex;flex-direction:column;gap:5px}.student-summary-main .sm b{color:#1b6b4a}.student-summary-end{display:flex;align-items:flex-end;flex-direction:column;gap:10px}.inspect-btn{border-radius:10px;background:#19875f;color:#fff;font-weight:800;padding:9px 15px;font-size:14px}.details{padding:8px 22px 23px;margin-top:0}.activity-table-wrap{overflow:auto}.activity-table{font-size:14px}.activity-table th{position:sticky;top:0}.answer-filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 19px}.answer-filter label{display:inline-flex;gap:7px;align-items:center;background:#eff7f1;padding:9px 12px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer}.answer-filter input{accent-color:#1e8760}.detail-section[hidden],.detail-card[hidden],.filter-empty[hidden]{display:none!important}.dash-evidence{padding:10px 12px;border-left:4px solid #b72583;background:#fff3f9;color:#46564a;font-size:14px;line-height:1.6;margin:8px 0}.filter-empty{padding:25px;text-align:center;background:#f5f8f5;border-radius:12px}
 @media(max-width:750px){.student-summary>summary{display:block}.student-summary-end{align-items:flex-start;margin-top:12px}.details{padding:8px 12px 18px}.answer-filter{flex-direction:column}}
+
+/* Keep incorrect and missing responses easy to identify. */
+.detail-card.needs-attention{background:#fff6f5;border:1px solid #eebdb7;border-left:4px solid #c84040;border-radius:9px;margin:10px 0;padding:12px}
+.detail-card.needs-attention .response-box.wrong{background:#ffe8e5;border:1px solid #e8aba5}
+.detail-card.needs-attention .response-box.wrong .value{color:#9b2929;font-weight:700}
+.filter-help{margin:0 0 12px}
+.teacher-comment{margin-top:12px;padding:12px;border:1px solid #cdded1;background:#f3faf5;border-radius:10px}
+.teacher-comment label{display:block;color:#285d45;font-weight:800;font-size:14px}
+.teacher-comment textarea{display:block;min-height:76px;margin-top:6px;font-size:15px;font-weight:400;font-family:Arial,sans-serif}
+.comment-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.comment-actions button{font-size:13px;padding:7px 12px}
+.comment-status{font-size:13px;color:#496b57}
+.comment-status.tagbad{color:#b44736}
+
+
+/* Independent inspection view with browser Back / Forward support. */
+#dashboard-list[hidden],#student-inspector[hidden]{display:none!important}
+.student-list-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px}
+.student-list-row .student-summary-main strong{font-size:17px;color:var(--dark);font-family:Arial,sans-serif}
+.student-list-row .sm{font-size:13px;color:var(--muted)}
+button.inspect-btn{border:1px solid #19875f;white-space:nowrap;cursor:pointer}
+button.inspect-btn:hover{background:#126b4b}
+button.inspect-btn:focus-visible{outline:3px solid #91c9a8;outline-offset:3px}
+.inspect-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.inspect-heading{background:#f1faf4;border:1px solid #d9e8dd;border-radius:14px;padding:18px 22px;margin-bottom:22px}
+.inspect-heading h1{font-family:Arial,sans-serif;font-size:clamp(23px,3vw,34px);color:var(--dark);margin:0 0 5px;overflow-wrap:anywhere}
+.inspect-heading p{margin:4px 0}
+.inspect-content{min-width:0}
+@media(max-width:750px){.student-list-row{display:block;padding:14px}.student-list-row .student-summary-end{align-items:flex-start}.inspect-heading{padding:14px}.inspect-heading h1{font-size:24px}}
+
+/* Class-wide open-response review – compare student answers to teacher feedback. */
+.student-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.student-list-heading h2{margin:0}
+.open-review-controls{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.open-review-controls .field{flex:1 1 190px;min-width:0}
+.open-review-controls button{min-height:50px}
+.open-question{border:1px solid #d5e4d8;border-radius:14px;overflow:hidden;margin:18px 0 24px}
+.open-question-header{padding:16px 18px;background:#f0f8f3;border-bottom:1px solid #d5e4d8}
+.open-question-header h2{font-size:19px;line-height:1.45;margin:5px 0 8px;color:var(--dark)}
+.open-model-answer{padding:10px 12px;border-radius:9px;background:#fff;font-size:14px;line-height:1.6;color:#456452;overflow-wrap:anywhere}
+.open-column-head,.open-response-row{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1.35fr) minmax(0,1.35fr);gap:14px;align-items:start;padding:13px 16px}
+.open-column-head{background:#f8faf8;color:#4d7660;font-size:13px;font-weight:800}
+.open-response-row{border-top:1px solid #e1ebe3;background:#fff}
+.open-response-row.open-missing{background:#fff5f3}
+.open-response-row.open-missing .open-answer-value{color:#9b2929;font-weight:700}
+.open-student strong{display:block;color:var(--dark);font-family:Arial,sans-serif;overflow-wrap:anywhere}
+.open-student .small{display:block;margin:3px 0}
+.open-inspect-link{font-size:13px;color:#21714f;background:transparent;border:0;padding:2px 0;text-align:left;text-decoration:underline}
+.open-column-label{display:none;font-size:13px;font-weight:800;color:#4d7660}
+.open-answer-value{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.open-student-response .small{margin-top:8px}
+.open-response-row .teacher-comment{margin:0;padding:8px;background:#f8fbf9}
+.open-response-row .teacher-comment label{font-size:0}
+.open-response-row .teacher-comment textarea{font-size:15px;margin:0;min-height:65px}
+.open-response-row[hidden],.open-question[hidden]{display:none!important}
+#open-review-empty[hidden]{display:none!important}
+@media(max-width:750px){
+ .open-column-head{display:none}
+ .open-response-row{grid-template-columns:1fr;padding:14px;gap:8px}
+ .open-column-label{display:block}.open-response-row .teacher-comment label{font-size:14px}
+ .open-response-row .teacher-comment textarea{margin-top:6px}
+}

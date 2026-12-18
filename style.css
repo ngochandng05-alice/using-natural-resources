@@ -108,3 +108,7 @@ body.on-welcome .topbar{background:#fffdf6}
 .listen-card .answer .expected-value{font-size:13px}
 @media(max-width:650px){.listen-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.listen-card{padding:7px 7px 12px}}
 @media(max-width:360px){.listen-grid{grid-template-columns:1fr}}
+
+/* Use Arial for Vietnamese input, instructions and controls on sign-in. */
+.welcome-form,.welcome-form *,.on-welcome .student-chip{font-family:Arial,sans-serif!important}
+.question>.consequence-prompt{font-size:inherit;font-weight:800;color:var(--text);margin-bottom:6px}
